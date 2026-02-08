@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Upload {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  status    String
+  images    Image[]
+}
+
+model Image {
+  id         String   @id @default(uuid())
+  uploadId   String
+  path       String
+  name       String
+  size       Int
+  width      Int
+  height     Int
+  status     String
+  labels     String?  // JSON stringified
+  error      String?
+  createdAt  DateTime @default(now())
+  Upload     Upload   @relation(fields: [uploadId], references: [id])
+}
